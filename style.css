@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+/* NOVAS CORES (Ocre, Marrom e Tons de Bege/Amarelo) */
+:root {
+    --color-bg-left: #fffaf0;      /* Amarelo/Bege Claro (Fundo Esquerdo e Inputs) */
+    --color-bg-right: #fdfae7;     /* Fundo mais creme/amarelado claro para o lado direito */
+    --color-primary-dark: #3b2f29;  /* Marrom Escuro/Texto Principal */
+    --color-secondary-dark: #e88c41; /* Laranja/Ocre da referência para botões e links */
+    --color-button-hover: #ffa85c;   /* Laranja/Ocre mais claro para o hover do botão */
+    --color-input-border: #ee852f;   /* Cor da borda dos inputs */
+    --color-text-light: #555;      
+    --color-cardapio-header: #f7b447; /* Cor do Header do Cardápio (Laranja/Amarelo da referência) */
+    --color-cardapio-btn-hover: #e88c41; /* Cor do hover para o botão do cardápio */
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LADO ESQUERDO (Fundo de ícones e Logo) */
+.left-side {
+    flex: 1;
+    position: relative;
+    background-color: var(--color-bg-left); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Imagem de Fundo (Natural, sem opacidade ou filtro) */
+.background-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1; 
+    position: absolute; 
+    top: 0;
+    left: 0;
+    z-index: 0; 
+    filter: none; 
+}
+
+/* Camada de Cor (Removida para deixar a imagem natural) */
+.left-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: transparent; 
+    z-index: 1; 
+}
+
+/* Logo centralizado no lado esquerdo (não transparente) */
+.main-logo {
+    z-index: 2; 
+    text-align: center;
+}
+.logo-img-left {
+    width: 350px; 
+    height: auto;
+    opacity: 1; 
+}
+
+/* LADO DIREITO (Fundo de formulário e Texto de Boas-vindas) */
+.right-side {
+    flex: 1;
+    background-color: var(--color-bg-right); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    padding: 0;
+    overflow-y: auto; 
+    height: 100vh;
+}
+
+/* Texto de Boas-vindas (lado direito) */
+.welcome-text-right {
+    text-align: left; 
+    width: 80%; 
+    max-width: 500px; 
+    margin-bottom: 30px; 
+    color: var(--color-primary-dark);
+}
+.welcome-text-right h2 {
+    font-size: 38px; 
+    font-weight: bold;
+}
+.welcome-text-right p {
+    font-size: 20px; 
+    margin-top: 5px;
+    color: var(--color-text-light);
+}
+
+
+/* LOGIN, CADASTRO, REDEFINIR */
+.login-box {
+    width: 80%;
+    max-width: 500px; /* Largura aumentada */
+    text-align: center;
+    padding-bottom: 30px; 
+}
+
+.login-box h3 {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--color-primary-dark);
+    text-align: left; 
+}
+
+/* INPUTS (Altura Aumentada) */
+.login-box input {
+    width: 100%;
+    padding: 18px 15px; 
+    margin: 10px 0;
+    border-radius: 8px; 
+    border: 1px solid var(--color-input-border); 
+    outline: none;
+    text-align: left;
+    font-size: 16px;
+    background-color: var(--color-bg-left); 
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); 
+}
+
+/* CAMPO DE SENHA e ÍCONE */
+.password-field {
+    position: relative;
+}
+.password-field input {
+    padding-right: 40px; 
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 27px; 
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-input-border); 
+}
+
+/* "ESQUECI MINHA SENHA" */
+.forgot {
+    display: block;
+    font-size: 14px;
+    text-align: center; 
+    margin-top: 5px;
+    color: var(--color-secondary-dark); 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* BOTÃO (Ocre/Laranja) */
+.btn {
+    background-color: var(--color-secondary-dark); 
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    color: #ffffff;
+    width: 100%;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background-color: var(--color-button-hover); 
+}
+
+/* EFEITO DE CARREGAMENTO DO BOTÃO */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+.fa-spinner {
+    margin-left: 5px;
+}
+
+/* TEXTO CADASTRAR */
+.register-text {
+    font-size: 14px;
+    margin-top: 20px;
+    color: var(--color-text-light);
+}
+
+.register-text a {
+    color: var(--color-secondary-dark); 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* ======================================= */
+/* ESTILOS DO CARDÁPIO                     */
+/* ======================================= */
+
+/* HEADER DO CARDÁPIO */
+.header-cardapio {
+    background-color: var(--color-cardapio-header); 
+    width: 100%;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    position: relative; 
+    height: 60px; 
+}
+
+/* Logo de Talheres no Header */
+.header-cardapio .icon-talheres {
+    color: var(--color-primary-dark); 
+    font-size: 28px;
+}
+
+/* Botão Menu */
+.menu-button {
+    background-color: transparent; 
+    border: 2px solid var(--color-primary-dark); 
+    color: var(--color-primary-dark); 
+    padding: 5px 15px; 
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+.menu-button:hover {
+    background-color: rgba(59, 47, 41, 0.1); 
+}
+
+
+.cardapio-content-wrapper {
+    width: 100%; 
+    text-align: center;
+}
+.cardapio-content-wrapper h1 {
+    color: var(--color-primary-dark);
+    margin: 30px 0;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Área do Cardápio: FUNDO DE ÍCONES OCRE */
+.card-grid-container {
+    background-image: url('image/bg-food-icons.png'); 
+    background-size: 300px; 
+    background-repeat: repeat;
+    background-position: center center;
+    background-color: var(--color-bg-left); 
+    
+    width: 100%;
+    padding: 20px 5% 100px 5%; 
+    min-height: 100%; 
+}
+
+/* GRID DE CARDS (3 por linha, 2 linhas) */
+.card-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 30px; 
+    max-width: 900px; /* Mantém o padrão de 3 colunas */
+    margin: 0 auto;
+}
+
+.card-item {
+    background-color: #ffffff;
+    padding: 25px 20px; 
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px; 
+    color: var(--color-primary-dark);
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 180px; 
+}
+
+.card-item h4 {
+    font-size: 20px; 
+    margin-bottom: 15px;
+    color: var(--color-primary-dark);
+}
+
+.card-item .visualizar-btn {
+    background-color: var(--color-secondary-dark); 
+    color: #ffffff;
+    border: none;
+    padding: 10px 35px; 
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+    transition: background-color 0.2s ease;
+}
+
+.card-item .visualizar-btn:hover {
+    background-color: var(--color-cardapio-btn-hover); 
+}
+
+.card-item .data {
+    font-size: 15px; 
+    margin-top: 15px;
+    display: block;
+}
+
+
+/* ======================================= */
+/* LAYOUT DE TELA CHEIA (CARDÁPIO)         */
+/* ======================================= */
+
+.cardapio-full-screen .container {
+    display: block; 
+    height: 100vh;
+}
+
+.cardapio-full-screen .left-side {
+    display: none;
+}
+
+.cardapio-full-screen .right-side {
+    width: 100%;
+    flex: none; 
+    padding: 0; 
+    justify-content: flex-start; 
+}
+
+/* NOVO: Oculta o texto de boas-vindas quando o cardápio está ativo */
+.cardapio-full-screen #welcome-text {
+    display: none; 
+}
+
+.cardapio-full-screen #tela-cardapio {
+    display: flex; 
+    flex-direction: column;
+    width: 100%;
+}
+
+.cardapio-full-screen .card-grid-container {
+    padding: 20px 5% 100px 5%; 
+}
+
+.cardapio-full-screen .card-grid {
+    max-width: 900px; /* Mantido em 900px para garantir 3 colunas centralizadas */
+}

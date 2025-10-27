@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="left-side">
+            <img src="image/principal.3.png" alt="Fundo de ícones de comida" class="background-img"> 
+            
+            <div class="main-logo"> 
+                 <img src="image/logo.png" alt="Logo Menu Inteligente" class="logo-img-left">
+            </div>
+        </div>
+
+        <div class="right-side">
+            
+            <div class="welcome-text-right" id="welcome-text">
+                <h2>Olá, Aluno!</h2>
+                <p>Seu cardápio e sua refeição em um só lugar.</p>
+            </div>
+
+            <div class="login-box" id="tela-login">
+                <h3>Login</h3>
+                <form id="form-login">
+                    <input type="email" id="login-email" placeholder="Usuario@gmail.com" required>
+
+                    <div class="password-field">
+                        <input type="password" id="senha" placeholder="Senha" required>
+                        <i class="fa-regular fa-eye toggle-password" id="toggleSenha"></i>
+                    </div>
+                    
+                    <p id="erro-login" style="color: #a0522d; font-size: 14px; margin-top: 5px; display: none; text-align: center;">Usuário ou senha inválidos.</p>
+
+                    <a href="#" class="forgot" id="btnEsqueci">Esqueci minha senha ...</a>
+                    <button type="submit" class="btn" id="btnEntrar">
+                        <span id="btnText">Entrar</span>
+                        <i class="fas fa-spinner fa-spin" style="display:none; color: white;"></i>
+                    </button>
+                </form>
+                <p class="register-text">Não tem conta? <a href="#" id="btnCadastrar">Cadastre-se</a></p>
+            </div>
+
+            <div class="login-box" id="tela-cadastro" style="display:none;">
+                <h3>Cadastro</h3>
+                <form>
+                    <input type="text" placeholder="Nome completo" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Senha" required>
+                    <button type="submit" class="btn">Cadastrar</button>
+                </form>
+                <p class="register-text">Já tem conta? <a href="#" id="voltarLogin1">Voltar ao login</a></p>
+            </div>
+
+            <div class="login-box" id="tela-redefinir" style="display:none;">
+                <h3>Redefinir Senha</h3>
+                <form id="form-redefinir">
+                    <input type="email" placeholder="Digite seu e-mail" required>
+                    <input type="password" id="nova-senha" placeholder="Nova Senha" required>
+                    <input type="password" id="confirmar-senha" placeholder="Confirmar Senha" required>
+                    
+                    <p id="erro-redefinir" style="color: #a0522d; font-size: 14px; margin-top: 5px; display: none;">As senhas não coincidem!</p>
+                    
+                    <button type="submit" class="btn">Redefinir Senha</button>
+                </form>
+                <p class="register-text"><a href="#" id="voltarLogin2">Voltar ao login</a></p>
+            </div>
+
+            <div class="cardapio-tela" id="tela-cardapio" style="display:none;">
+                <div class="header-cardapio">
+                    <a href="#" class="menu-button">Menu</a>
+                    <i class="fas fa-utensils icon-talheres"></i>
+                </div>
+
+                <div class="cardapio-content-wrapper">
+                    <h1>Cardápio</h1>
+                    <div class="card-grid-container">
+                        <div class="card-grid">
+                            <div class="card-item">
+                                <h4>Segunda-feira</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">27/10</span>
+                            </div>
+                            <div class="card-item">
+                                <h4>Terça-feira</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">28/10</span>
+                            </div>
+                            <div class="card-item">
+                                <h4>Quarta-feira</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">29/10</span>
+                            </div>
+                            <div class="card-item">
+                                <h4>Quinta-feira</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">30/10</span>
+                            </div>
+                            <div class="card-item">
+                                <h4>Sexta-feira</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">31/10</span>
+                            </div>
+                            <div class="card-item">
+                                <h4>Cardápio vegetariano</h4>
+                                <a href="#" class="visualizar-btn">Visualizar</a>
+                                <span class="data">Da semana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="floating-chat-btn">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
