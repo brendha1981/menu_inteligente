@@ -1,231 +1,613 @@
 // ===============================================
-// SCRIPT.JS FINAL COM SUPORTE A MÚLTIPLOS USUÁRIOS
+// SCRIPT.JS - VERSÃO CORRIGIDA COM RESUMO FUNCIONAL
 // ===============================================
 
-// Simulação de Banco de Dados:
-// Este objeto armazenará os e-mails (chaves) e as senhas (valores).
-// Novos usuários cadastrados ou com senha redefinida serão armazenados aqui.
-let USUARIOS = {
-    "aluno@menu.com": "123456" // Usuário inicial para demonstração
+// Banco de Dados
+let USUARIOS = JSON.parse(localStorage.getItem("usuarios")) || {
+    "aluno@menu.com": {
+        senha: "123456",
+        nome: "Aluno Exemplo",
+        tipo: "aluno",
+        restricao: "nao"
+    }
+};
+
+// Sistema de escolhas
+let ESCOLHAS_USUARIO = JSON.parse(localStorage.getItem("escolhasUsuario")) || {
+    segunda: { cafe: {}, almoco: {}, lanche: {} },
+    terca: { cafe: {}, almoco: {}, lanche: {} },
+    quarta: { cafe: {}, almoco: {}, lanche: {} },
+    quinta: { cafe: {}, almoco: {}, lanche: {} },
+    sexta: { cafe: {}, almoco: {}, lanche: {} },
+    vegetariano: { cafe: {}, almoco: {}, lanche: {} }
 };
 
 // ===============================================
-// VARIÁVEIS DE TELA E ELEMENTOS
+// FUNÇÕES DE ARMAZENAMENTO
 // ===============================================
 
-const telaLogin = document.getElementById('tela-login');
-const telaCadastro = document.getElementById('tela-cadastro');
-const telaRedefinir = document.getElementById('tela-redefinir');
-const telaCardapio = document.getElementById('tela-cardapio');
-const logoArea = document.querySelector('.logo-area'); 
+function salvarUsuarios() {
+    localStorage.setItem("usuarios", JSON.stringify(USUARIOS));
+}
 
-// Login
-const formLogin = document.getElementById('form-login');
-const emailLoginInput = document.getElementById('login-email'); 
-const senhaLoginInput = document.getElementById('senha');      
-const btnEntrar = document.getElementById('btnEntrar');
-const btnText = document.getElementById('btnText');
-const spinner = btnEntrar ? btnEntrar.querySelector('.fa-spinner') : null;
-const erroLogin = document.getElementById('erro-login');
-
-// Cadastro
-const formCadastro = telaCadastro ? telaCadastro.querySelector('form') : null;
-const nomeCadastroInput = formCadastro ? formCadastro.querySelector('input[type="text"]') : null;
-const emailCadastroInput = formCadastro ? formCadastro.querySelector('input[type="email"]') : null;
-const senhaCadastroInput = formCadastro ? formCadastro.querySelector('input[type="password"]') : null;
-
-
-// Redefinir Senha
-const formRedefinir = document.getElementById('form-redefinir');
-const redefinirEmailInput = formRedefinir ? formRedefinir.querySelector('input[type="email"]') : null;
-const novaSenhaInput = document.getElementById('nova-senha');
-const confirmarSenhaInput = document.getElementById('confirmar-senha');
-const erroRedefinir = document.getElementById('erro-redefinir');
-
+function salvarEscolhas() {
+    localStorage.setItem("escolhasUsuario", JSON.stringify(ESCOLHAS_USUARIO));
+    console.log('💾 Escolhas salvas:', ESCOLHAS_USUARIO);
+}
 
 // ===============================================
-// 1. FUNÇÕES DE SUPORTE
+// CONTROLE DE TELAS
 // ===============================================
 
-function alternarTela(telaMostrar, telaOcultar) {
-    if (telaOcultar) telaOcultar.style.display = 'none';
-    if (telaMostrar) telaMostrar.style.display = 'block';
+function mostrarTelaLogin() {
+    document.getElementById('pagina-inicial').style.display = 'none';
+    document.getElementById('tela-cardapio').style.display = 'none';
+    document.querySelector('.container').style.display = 'flex';
+    document.body.style.display = 'flex';
+    document.getElementById('tela-login').style.display = 'block';
+    document.getElementById('tela-cadastro').style.display = 'none';
+    document.getElementById('tela-redefinir').style.display = 'none';
+}
+
+function mostrarPaginaInicial() {
+    document.querySelector('.container').style.display = 'none';
+    document.getElementById('tela-cardapio').style.display = 'none';
+    document.getElementById('pagina-inicial').style.display = 'block';
+    document.body.style.display = 'block';
+}
+
+function mostrarCardapio() {
+    document.querySelector('.container').style.display = 'none';
+    document.getElementById('pagina-inicial').style.display = 'none';
+    document.getElementById('tela-cardapio').style.display = 'block';
+    document.body.style.display = 'block';
     
-    // Se estiver voltando para o login, remove a classe de tela cheia do corpo
-    if (telaMostrar === telaLogin) {
-        document.body.classList.remove('cardapio-full-screen');
+    // Inicializar itens do cardápio
+    setTimeout(() => {
+        inicializarItensCardapio();
+        atualizarResumoVotacao(); // Atualizar resumo ao abrir
+    }, 100);
+}
+
+function alternarParaCadastro() {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('tela-cadastro').style.display = 'block';
+}
+
+function alternarParaRedefinir() {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('tela-redefinir').style.display = 'block';
+}
+
+function voltarParaLogin() {
+    document.getElementById('tela-login').style.display = 'block';
+    document.getElementById('tela-cadastro').style.display = 'none';
+    document.getElementById('tela-redefinir').style.display = 'none';
+}
+
+// ===============================================
+// SISTEMA DE LOGIN E CADASTRO
+// ===============================================
+
+document.getElementById('form-login').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('login-email').value.trim();
+    const senha = document.getElementById('senha').value.trim();
+
+    if (USUARIOS[email] && USUARIOS[email].senha === senha) {
+        localStorage.setItem('usuarioLogado', JSON.stringify({
+            email: email,
+            nome: USUARIOS[email].nome,
+            tipo: USUARIOS[email].tipo,
+            restricao: USUARIOS[email].restricao
+        }));
+        this.reset();
+        mostrarPaginaInicial();
+    } else {
+        document.getElementById('erro-login').style.display = 'block';
+    }
+});
+
+document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById('cadastro-nome').value.trim();
+    const email = document.getElementById('cadastro-email').value.trim();
+    const senha = document.getElementById('cadastro-senha').value.trim();
+    const tipo = document.getElementById('cadastro-tipo').value;
+    const restricao = document.getElementById('cadastro-restricao').value;
+    
+    if (!nome || !email || !senha || !tipo || !restricao) {
+        alert("Por favor, preencha todos os campos!");
+        return;
+    }
+    
+    if (USUARIOS[email]) {
+        alert("Este e-mail já está cadastrado!");
+        return;
+    }
+
+    USUARIOS[email] = { senha, nome, tipo, restricao };
+    salvarUsuarios();
+    alert(`Cadastro realizado com sucesso!\n\nFaça login para continuar.`);
+    this.reset();
+    mostrarTelaLogin();
+    document.getElementById('login-email').value = email;
+});
+
+// ===============================================
+// SISTEMA DE SELEÇÃO E QUANTIDADE - CORRIGIDO
+// ===============================================
+
+function alterarQuantidade(botao, mudanca) {
+    const quantidadeElement = botao.closest('.controle-quantidade').querySelector('.quantidade');
+    let quantidadeAtual = parseInt(quantidadeElement.getAttribute('data-quantidade'));
+    let novaQuantidade = quantidadeAtual + mudanca;
+    
+    if (novaQuantidade >= 0 && novaQuantidade <= 2) {
+        quantidadeAtual = novaQuantidade;
+        quantidadeElement.setAttribute('data-quantidade', quantidadeAtual);
+        quantidadeElement.textContent = quantidadeAtual;
+        
+        const btnDiminuir = botao.closest('.controle-quantidade').querySelector('.btn-diminuir');
+        if (btnDiminuir) {
+            btnDiminuir.disabled = quantidadeAtual === 0;
+        }
+        
+        const itemRefeicao = botao.closest('.item-refeicao');
+        salvarEscolhaItem(itemRefeicao, quantidadeAtual);
     }
 }
 
-// --- 2. ALTERNAR VISUALIZAÇÃO DA SENHA ---
-if (senhaLoginInput) {
-    const toggleSenha = document.getElementById('toggleSenha');
-    toggleSenha.addEventListener('click', () => {
-        const tipo = senhaLoginInput.getAttribute('type') === 'password' ? 'text' : 'password';
-        senhaLoginInput.setAttribute('type', tipo);
-        toggleSenha.classList.toggle('fa-eye');
-        toggleSenha.classList.toggle('fa-eye-slash');
-    });
+function selecionarItem(item) {
+    item.classList.toggle('selecionado');
+    const quantidade = item.classList.contains('selecionado') ? 1 : 0;
+    salvarEscolhaItem(item, quantidade);
 }
 
-
 // ===============================================
-// 3. LÓGICA DE TRANSIÇÃO DE TELAS
-// ===============================================
-
-// Botão Cadastrar -> Tela Cadastro
-document.getElementById('btnCadastrar').addEventListener('click', (e) => {
-    e.preventDefault();
-    alternarTela(telaCadastro, telaLogin);
-});
-
-// Botão Esqueci Senha -> Tela Redefinir
-document.getElementById('btnEsqueci').addEventListener('click', (e) => {
-    e.preventDefault();
-    alternarTela(telaRedefinir, telaLogin);
-});
-
-// Voltar Login (do Cadastro)
-document.getElementById('voltarLogin1').addEventListener('click', (e) => {
-    e.preventDefault();
-    alternarTela(telaLogin, telaCadastro);
-    if (logoArea) logoArea.style.display = 'block'; 
-});
-
-// Voltar Login (do Redefinir)
-document.getElementById('voltarLogin2').addEventListener('click', (e) => {
-    e.preventDefault();
-    alternarTela(telaLogin, telaRedefinir);
-    if (logoArea) logoArea.style.display = 'block'; 
-});
-
-
-// ===============================================
-// 4. LÓGICA DE CADASTRO
+// FUNÇÃO CRÍTICA CORRIGIDA: salvarEscolhaItem
 // ===============================================
 
-if (formCadastro) {
-    formCadastro.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const email = emailCadastroInput.value.trim();
-        const senha = senhaCadastroInput.value.trim();
-        
-        if (USUARIOS[email]) {
-            alert("Este e-mail já está cadastrado!");
-            return;
+function salvarEscolhaItem(itemRefeicao, quantidade) {
+    const refeicaoContainer = itemRefeicao.closest('.refeicao');
+    const diaContainer = itemRefeicao.closest('.dia-cardapio');
+    
+    if (!refeicaoContainer || !diaContainer) {
+        console.error('❌ Erro: Container não encontrado');
+        return;
+    }
+    
+    const nomeItem = itemRefeicao.querySelector('.nome-item').textContent.trim();
+    const tipoRefeicaoTexto = refeicaoContainer.querySelector('h4').textContent.trim();
+    const diaSemanaTexto = diaContainer.querySelector('h3').textContent.trim();
+    
+    console.log('🔍 Detectado:', {
+        dia: diaSemanaTexto,
+        refeicao: tipoRefeicaoTexto,
+        item: nomeItem,
+        quantidade: quantidade
+    });
+    
+    // CORREÇÃO: Mapear EXATAMENTE como está no HTML
+    const diasMap = {
+        'Segunda-feira': 'segunda',
+        'Terça-feira': 'terca',
+        'Quarta-feira': 'quarta',
+        'Quinta-feira': 'quinta',
+        'Sexta-feira': 'sexta'
+    };
+    
+    // CORREÇÃO CRÍTICA: Extrair texto da refeição removendo ícones
+    // Os títulos têm formato: "🍴 Café da Manhã" ou com ícone Font Awesome
+    let refeicaoLimpa = tipoRefeicaoTexto;
+    
+    // Remover emojis e ícones
+    refeicaoLimpa = refeicaoLimpa.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').trim();
+    // Remover possíveis espaços extras do início
+    refeicaoLimpa = refeicaoLimpa.replace(/^\s+/, '');
+    
+    // Se ainda tiver ícone (Font Awesome renderizado como texto), pegar apenas o texto depois
+    const partes = refeicaoLimpa.split(/\s+/);
+    if (partes.length > 1 && partes[0].length < 3) {
+        refeicaoLimpa = partes.slice(1).join(' ');
+    }
+    
+    const refeicoesMap = {
+        'Café da Manhã': 'cafe',
+        'Almoço': 'almoco',
+        'Lanche da Tarde': 'lanche'
+    };
+    
+    // Verificar também o título do cardápio vegetariano
+    let dia = diasMap[diaSemanaTexto];
+    
+    // Se não encontrou no mapa normal, verificar se é vegetariano
+    if (!dia && diaSemanaTexto.includes('Vegetariano')) {
+        dia = 'vegetariano';
+    }
+    
+    const refeicao = refeicoesMap[refeicaoLimpa];
+    
+    console.log('✅ Mapeado para:', { dia, refeicao });
+    
+    if (dia && refeicao) {
+        if (!ESCOLHAS_USUARIO[dia]) {
+            ESCOLHAS_USUARIO[dia] = { cafe: {}, almoco: {}, lanche: {} };
         }
-
-        // Armazena o novo usuário no objeto (simulação de DB)
-        USUARIOS[email] = senha; 
-
-        alert(`Cadastro realizado com sucesso! E-mail: ${email}. Use esta senha para logar.`);
+        if (!ESCOLHAS_USUARIO[dia][refeicao]) {
+            ESCOLHAS_USUARIO[dia][refeicao] = {};
+        }
         
-        // Limpar formulário e voltar para a tela de login
-        formCadastro.reset();
-        alternarTela(telaLogin, telaCadastro);
-
-        // Preenche o campo de login com o e-mail recém-cadastrado
-        emailLoginInput.value = email;
-    });
+        if (quantidade > 0) {
+            ESCOLHAS_USUARIO[dia][refeicao][nomeItem] = quantidade;
+        } else {
+            delete ESCOLHAS_USUARIO[dia][refeicao][nomeItem];
+        }
+        
+        salvarEscolhas();
+        atualizarResumoVotacao(); // ← SEMPRE ATUALIZAR O RESUMO
+    } else {
+        console.error('❌ Erro no mapeamento:', {
+            diaOriginal: diaSemanaTexto,
+            diaMap: dia,
+            refeicaoOriginal: tipoRefeicaoTexto,
+            refeicaoLimpa: refeicaoLimpa,
+            refeicaoMap: refeicao
+        });
+    }
 }
 
-
-// ===============================================
-// 5. LÓGICA DE LOGIN
-// ===============================================
-
-if (formLogin) {
-    formLogin.addEventListener('submit', (e) => {
-        e.preventDefault();
+function inicializarItensCardapio() {
+    console.log('🔄 Inicializando itens do cardápio...');
+    
+    // Inicializar itens com seleção simples
+    const itensSelecao = document.querySelectorAll('.item-refeicao.com-selecao');
+    itensSelecao.forEach(item => {
+        const nomeItem = item.querySelector('.nome-item').textContent.trim();
+        const refeicaoContainer = item.closest('.refeicao');
+        const diaContainer = item.closest('.dia-cardapio');
         
-        const email = emailLoginInput.value.trim();
-        const senha = senhaLoginInput.value.trim();
-
-        // Iniciar feedback visual (Carregando...)
-        if (btnEntrar) btnEntrar.disabled = true;
-        if (btnText) btnText.textContent = 'Acessando...';
-        if (spinner) spinner.style.display = 'inline-block';
-        if (erroLogin) erroLogin.style.display = 'none';
-
-        // Simulação de requisição (delay de 1.5 segundos)
-        setTimeout(() => {
+        if (!refeicaoContainer || !diaContainer) return;
+        
+        const tipoRefeicaoTexto = refeicaoContainer.querySelector('h4').textContent.trim();
+        const diaSemanaTexto = diaContainer.querySelector('h3').textContent.trim();
+        
+        const diasMap = {
+            'Segunda-feira': 'segunda',
+            'Terça-feira': 'terca',
+            'Quarta-feira': 'quarta',
+            'Quinta-feira': 'quinta',
+            'Sexta-feira': 'sexta'
+        };
+        
+        let refeicaoLimpa = tipoRefeicaoTexto.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').trim();
+        const partes = refeicaoLimpa.split(/\s+/);
+        if (partes.length > 1 && partes[0].length < 3) {
+            refeicaoLimpa = partes.slice(1).join(' ');
+        }
+        
+        const refeicoesMap = {
+            'Café da Manhã': 'cafe',
+            'Almoço': 'almoco',
+            'Lanche da Tarde': 'lanche'
+        };
+        
+        let dia = diasMap[diaSemanaTexto];
+        if (!dia && diaSemanaTexto.includes('Vegetariano')) {
+            dia = 'vegetariano';
+        }
+        
+        const refeicao = refeicoesMap[refeicaoLimpa];
+        
+        if (dia && refeicao && ESCOLHAS_USUARIO[dia] && ESCOLHAS_USUARIO[dia][refeicao] && ESCOLHAS_USUARIO[dia][refeicao][nomeItem]) {
+            const quantidade = ESCOLHAS_USUARIO[dia][refeicao][nomeItem];
+            if (quantidade > 0) {
+                item.classList.add('selecionado');
+            }
+        }
+    });
+    
+    // Inicializar itens com quantidade (pães)
+    const itensQuantidade = document.querySelectorAll('.item-refeicao.com-quantidade');
+    itensQuantidade.forEach(item => {
+        const nomeItem = item.querySelector('.nome-item').textContent.trim();
+        const refeicaoContainer = item.closest('.refeicao');
+        const diaContainer = item.closest('.dia-cardapio');
+        
+        if (!refeicaoContainer || !diaContainer) return;
+        
+        const tipoRefeicaoTexto = refeicaoContainer.querySelector('h4').textContent.trim();
+        const diaSemanaTexto = diaContainer.querySelector('h3').textContent.trim();
+        
+        const diasMap = {
+            'Segunda-feira': 'segunda',
+            'Terça-feira': 'terca',
+            'Quarta-feira': 'quarta',
+            'Quinta-feira': 'quinta',
+            'Sexta-feira': 'sexta'
+        };
+        
+        let refeicaoLimpa = tipoRefeicaoTexto.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').trim();
+        const partes = refeicaoLimpa.split(/\s+/);
+        if (partes.length > 1 && partes[0].length < 3) {
+            refeicaoLimpa = partes.slice(1).join(' ');
+        }
+        
+        const refeicoesMap = {
+            'Café da Manhã': 'cafe',
+            'Almoço': 'almoco',
+            'Lanche da Tarde': 'lanche'
+        };
+        
+        let dia = diasMap[diaSemanaTexto];
+        if (!dia && diaSemanaTexto.includes('Vegetariano')) {
+            dia = 'vegetariano';
+        }
+        
+        const refeicao = refeicoesMap[refeicaoLimpa];
+        
+        if (dia && refeicao && ESCOLHAS_USUARIO[dia] && ESCOLHAS_USUARIO[dia][refeicao] && ESCOLHAS_USUARIO[dia][refeicao][nomeItem]) {
+            const quantidade = ESCOLHAS_USUARIO[dia][refeicao][nomeItem];
+            const quantidadeElement = item.querySelector('.quantidade');
             
-            // Verifica se o usuário existe E se a senha confere
-            if (USUARIOS[email] && USUARIOS[email] === senha) { 
-                // LOGIN BEM-SUCEDIDO
+            if (quantidadeElement) {
+                quantidadeElement.setAttribute('data-quantidade', quantidade);
+                quantidadeElement.textContent = quantidade;
                 
-                // Transição para tela cheia e Cardápio
-                document.body.classList.add('cardapio-full-screen'); 
-                if (telaLogin) telaLogin.style.display = 'none'; 
-                if (telaCardapio) telaCardapio.style.display = 'flex'; 
-                if (logoArea) logoArea.style.display = 'none';
-                
-                // Resetar o botão e formulário 
-                formLogin.reset();
-            } else {
-                // LOGIN FALHOU
-                if (erroLogin) {
-                    erroLogin.style.display = 'block';
-                    erroLogin.textContent = 'Usuário ou senha inválidos.';
+                const btnDiminuir = item.querySelector('.btn-diminuir');
+                if (btnDiminuir) {
+                    btnDiminuir.disabled = quantidade === 0;
                 }
             }
-
-            // Restaurar o botão
-            if (btnText) btnText.textContent = 'Entrar';
-            if (spinner) spinner.style.display = 'none';
-            if (btnEntrar) btnEntrar.disabled = false;
-
-        }, 1500); 
-    });
-}
-
-
-// ===============================================
-// 6. LÓGICA DE REDEFINIÇÃO DE SENHA
-// ===============================================
-
-if (formRedefinir) {
-    formRedefinir.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const emailRedefinir = redefinirEmailInput.value.trim();
-        const novaSenha = novaSenhaInput.value.trim();
-        const confirmarSenha = confirmarSenhaInput.value.trim();
-
-        if (!USUARIOS[emailRedefinir]) {
-            if (erroRedefinir) {
-                erroRedefinir.style.display = 'block';
-                erroRedefinir.textContent = 'Este e-mail não está cadastrado.';
-            }
-        } else if (novaSenha === '' || confirmarSenha === '') {
-            if (erroRedefinir) {
-                erroRedefinir.style.display = 'block';
-                erroRedefinir.textContent = 'Preencha todos os campos de senha!';
-            }
-        } else if (novaSenha.length < 6) {
-            // Exemplo de validação de senha (mínimo de 6 caracteres)
-            if (erroRedefinir) {
-                erroRedefinir.style.display = 'block';
-                erroRedefinir.textContent = 'A nova senha deve ter pelo menos 6 caracteres.';
-            }
-        } else if (novaSenha !== confirmarSenha) {
-            if (erroRedefinir) {
-                erroRedefinir.style.display = 'block';
-                erroRedefinir.textContent = 'As senhas não coincidem!';
-            }
-        } else {
-            // Senhas válidas e coincidentes. ATUALIZA A SENHA NO "BANCO DE DADOS"
-            if (erroRedefinir) erroRedefinir.style.display = 'none';
-            
-            // ATUALIZA A SENHA DO USUÁRIO ESPECÍFICO NO OBJETO USUARIOS
-            USUARIOS[emailRedefinir] = novaSenha;
-
-            alert(`Senha redefinida com sucesso para ${emailRedefinir}!`);
-
-            // Voltar para a tela de login
-            formRedefinir.reset(); 
-            alternarTela(telaLogin, telaRedefinir);
         }
     });
 }
+
+// ===============================================
+// SISTEMA DE RESUMO - CORRIGIDO E FUNCIONAL
+// ===============================================
+
+function atualizarResumoVotacao() {
+    console.log('🔄 ATUALIZANDO RESUMO...');
+    
+    const resumoContainer = document.getElementById('resumo-votos');
+    if (!resumoContainer) {
+        console.error('❌ ERRO: Elemento resumo-votos não encontrado!');
+        return;
+    }
+    
+    console.log('📦 Dados para resumo:', ESCOLHAS_USUARIO);
+    
+    // Coletar todos os itens selecionados
+    let totalItens = 0;
+    const todosItens = [];
+    
+    for (const dia in ESCOLHAS_USUARIO) {
+        if (ESCOLHAS_USUARIO.hasOwnProperty(dia)) {
+            for (const refeicao in ESCOLHAS_USUARIO[dia]) {
+                if (ESCOLHAS_USUARIO[dia].hasOwnProperty(refeicao)) {
+                    for (const itemNome in ESCOLHAS_USUARIO[dia][refeicao]) {
+                        const quantidade = ESCOLHAS_USUARIO[dia][refeicao][itemNome];
+                        if (quantidade > 0) {
+                            totalItens += quantidade;
+                            todosItens.push({
+                                dia: dia,
+                                refeicao: refeicao,
+                                nome: itemNome,
+                                quantidade: quantidade
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    console.log(`📈 Total de itens: ${totalItens}`, todosItens);
+    
+    if (totalItens === 0) {
+        resumoContainer.innerHTML = '<p>Selecione os itens que você vai consumir para ver o resumo aqui.</p>';
+        return;
+    }
+    
+    // Agrupar por dia
+    const itensPorDia = {};
+    todosItens.forEach(item => {
+        if (!itensPorDia[item.dia]) {
+            itensPorDia[item.dia] = {};
+        }
+        if (!itensPorDia[item.dia][item.refeicao]) {
+            itensPorDia[item.dia][item.refeicao] = [];
+        }
+        
+        let textoItem = item.nome;
+        if (item.quantidade > 1) {
+            textoItem = `${item.quantidade}x ${item.nome}`;
+        }
+        itensPorDia[item.dia][item.refeicao].push(textoItem);
+    });
+    
+    console.log('📦 Itens agrupados:', itensPorDia);
+    
+    // Gerar HTML do resumo
+    let html = '';
+    const ordemDias = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'vegetariano'];
+    
+    ordemDias.forEach(dia => {
+        if (itensPorDia[dia] && Object.keys(itensPorDia[dia]).length > 0) {
+            const diaNome = getDiaNome(dia);
+            html += `<div class="dia-resumo"><h4>${diaNome}</h4>`;
+            
+            const ordemRefeicoes = ['cafe', 'almoco', 'lanche'];
+            
+            ordemRefeicoes.forEach(refeicao => {
+                if (itensPorDia[dia][refeicao] && itensPorDia[dia][refeicao].length > 0) {
+                    const refeicaoNome = getRefeicaoNome(refeicao);
+                    const itensTexto = itensPorDia[dia][refeicao].join(', ');
+                    
+                    html += `<div class="refeicao-resumo"><strong>${refeicaoNome}:</strong> ${itensTexto}</div>`;
+                }
+            });
+            
+            html += `</div>`;
+        }
+    });
+    
+    resumoContainer.innerHTML = html;
+    console.log('✅ RESUMO ATUALIZADO COM SUCESSO!');
+}
+
+function getDiaNome(dia) {
+    const dias = {
+        'segunda': 'Segunda-feira',
+        'terca': 'Terça-feira',
+        'quarta': 'Quarta-feira',
+        'quinta': 'Quinta-feira',
+        'sexta': 'Sexta-feira',
+        'vegetariano': 'Cardápio Vegetariano'
+    };
+    return dias[dia] || dia;
+}
+
+function getRefeicaoNome(refeicao) {
+    const refeicoes = {
+        'cafe': 'Café da Manhã',
+        'almoco': 'Almoço',
+        'lanche': 'Lanche da Tarde'
+    };
+    return refeicoes[refeicao] || refeicao;
+}
+
+function enviarEscolhas() {
+    let totalItens = 0;
+    
+    for (const dia in ESCOLHAS_USUARIO) {
+        for (const refeicao in ESCOLHAS_USUARIO[dia]) {
+            for (const item in ESCOLHAS_USUARIO[dia][refeicao]) {
+                const quantidade = ESCOLHAS_USUARIO[dia][refeicao][item];
+                if (quantidade > 0) totalItens += quantidade;
+            }
+        }
+    }
+    
+    if (totalItens === 0) {
+        alert('❌ Por favor, selecione pelo menos um item antes de enviar.');
+        return;
+    }
+    
+    console.log('📤 Enviando escolhas:', ESCOLHAS_USUARIO);
+    alert(`✅ Suas escolhas foram enviadas com sucesso!\n\nTotal de itens selecionados: ${totalItens}\n\nObrigado por participar! 🎉`);
+}
+
+// ===============================================
+// EVENT LISTENERS
+// ===============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("🚀 Inicializando Menu Inteligente...");
+    
+    setTimeout(() => {
+        mostrarTelaLogin();
+    }, 50);
+
+    // Redefinir Senha
+    document.getElementById('form-redefinir').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('redefinir-email').value.trim();
+        const novaSenha = document.getElementById('nova-senha').value.trim();
+        const confirmarSenha = document.getElementById('confirmar-senha').value.trim();
+        const erroRedefinir = document.getElementById('erro-redefinir');
+
+        if (!USUARIOS[email]) {
+            erroRedefinir.style.display = 'block';
+        } else if (novaSenha.length < 6) {
+            erroRedefinir.style.display = 'block';
+            erroRedefinir.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+        } else if (novaSenha !== confirmarSenha) {
+            erroRedefinir.style.display = 'block';
+            erroRedefinir.textContent = 'As senhas não coincidem!';
+        } else {
+            erroRedefinir.style.display = 'none';
+            USUARIOS[email].senha = novaSenha;
+            salvarUsuarios();
+            alert('Senha redefinida com sucesso!');
+            this.reset();
+            voltarParaLogin();
+        }
+    });
+
+    // Navegação
+    document.getElementById('btnCadastrar').addEventListener('click', (e) => {
+        e.preventDefault();
+        alternarParaCadastro();
+    });
+
+    document.getElementById('btnEsqueci').addEventListener('click', (e) => {
+        e.preventDefault();
+        alternarParaRedefinir();
+    });
+
+    document.getElementById('voltarLogin1').addEventListener('click', (e) => {
+        e.preventDefault();
+        voltarParaLogin();
+    });
+
+    document.getElementById('voltarLogin2').addEventListener('click', (e) => {
+        e.preventDefault();
+        voltarParaLogin();
+    });
+
+    document.getElementById('btnAbrirCardapio').addEventListener('click', (e) => {
+        e.preventDefault();
+        mostrarCardapio();
+    });
+
+    document.getElementById('btnVoltarInicial').addEventListener('click', (e) => {
+        e.preventDefault();
+        mostrarPaginaInicial();
+    });
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (confirm('Deseja realmente sair?')) {
+            localStorage.removeItem('usuarioLogado');
+            mostrarTelaLogin();
+        }
+    });
+
+    document.getElementById('btnLogoutCardapio').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (confirm('Deseja realmente sair?')) {
+            localStorage.removeItem('usuarioLogado');
+            mostrarTelaLogin();
+        }
+    });
+
+    // Toggle password
+    document.getElementById('toggleSenha').addEventListener('click', function() {
+        const senhaInput = document.getElementById('senha');
+        const tipo = senhaInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        senhaInput.setAttribute('type', tipo);
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            if (this.getAttribute('href') === '#cardapio') return;
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+});
+
+// Funções globais
+window.alterarQuantidade = alterarQuantidade;
+window.selecionarItem = selecionarItem;
+window.enviarEscolhas = enviarEscolhas;

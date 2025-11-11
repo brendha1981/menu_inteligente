@@ -1,127 +1,858 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Menu Inteligente</title>
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/cooper-black" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-        
+
+        <!-- LADO ESQUERDO - imagem grande do prato -->
         <div class="left-side">
-            <img src="image/principal.3.png" alt="Fundo de ícones de comida" class="background-img"> 
-            
-            <div class="main-logo"> 
-                 <img src="image/logo.png" alt="Logo Menu Inteligente" class="logo-img-left">
+            <img src="image/cardapio.png" alt="Prato" class="left-hero">
+            <div class="main-logo">
+                <img src="image/logo.png" alt="Logo Menu Inteligente" class="logo-img-left">
             </div>
         </div>
 
+        <!-- LADO DIREITO - área de login -->
         <div class="right-side">
-            
-            <div class="welcome-text-right" id="welcome-text">
-                <h2>Olá, Aluno!</h2>
-                <p>Seu cardápio e sua refeição em um só lugar.</p>
-            </div>
-
-            <div class="login-box" id="tela-login">
-                <h3>Login</h3>
-                <form id="form-login">
-                    <input type="email" id="login-email" placeholder="Usuario@gmail.com" required>
-
-                    <div class="password-field">
-                        <input type="password" id="senha" placeholder="Senha" required>
-                        <i class="fa-regular fa-eye toggle-password" id="toggleSenha"></i>
-                    </div>
-                    
-                    <p id="erro-login" style="color: #a0522d; font-size: 14px; margin-top: 5px; display: none; text-align: center;">Usuário ou senha inválidos.</p>
-
-                    <a href="#" class="forgot" id="btnEsqueci">Esqueci minha senha ...</a>
-                    <button type="submit" class="btn" id="btnEntrar">
-                        <span id="btnText">Entrar</span>
-                        <i class="fas fa-spinner fa-spin" style="display:none; color: white;"></i>
-                    </button>
-                </form>
-                <p class="register-text">Não tem conta? <a href="#" id="btnCadastrar">Cadastre-se</a></p>
-            </div>
-
-            <div class="login-box" id="tela-cadastro" style="display:none;">
-                <h3>Cadastro</h3>
-                <form>
-                    <input type="text" placeholder="Nome completo" required>
-                    <input type="email" placeholder="Email" required>
-                    <input type="password" placeholder="Senha" required>
-                    <button type="submit" class="btn">Cadastrar</button>
-                </form>
-                <p class="register-text">Já tem conta? <a href="#" id="voltarLogin1">Voltar ao login</a></p>
-            </div>
-
-            <div class="login-box" id="tela-redefinir" style="display:none;">
-                <h3>Redefinir Senha</h3>
-                <form id="form-redefinir">
-                    <input type="email" placeholder="Digite seu e-mail" required>
-                    <input type="password" id="nova-senha" placeholder="Nova Senha" required>
-                    <input type="password" id="confirmar-senha" placeholder="Confirmar Senha" required>
-                    
-                    <p id="erro-redefinir" style="color: #a0522d; font-size: 14px; margin-top: 5px; display: none;">As senhas não coincidem!</p>
-                    
-                    <button type="submit" class="btn">Redefinir Senha</button>
-                </form>
-                <p class="register-text"><a href="#" id="voltarLogin2">Voltar ao login</a></p>
-            </div>
-
-            <div class="cardapio-tela" id="tela-cardapio" style="display:none;">
-                <div class="header-cardapio">
-                    <a href="#" class="menu-button">Menu</a>
-                    <i class="fas fa-utensils icon-talheres"></i>
+            <div class="login-container">
+                <div class="welcome-text-right" id="welcome-text">
+                    <h2>Olá, Aluno!</h2>
+                    <p>Seu cardápio e sua refeição em um só lugar.</p>
                 </div>
 
-                <div class="cardapio-content-wrapper">
-                    <h1>Cardápio</h1>
-                    <div class="card-grid-container">
-                        <div class="card-grid">
-                            <div class="card-item">
-                                <h4>Segunda-feira</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">27/10</span>
+                <!-- TELA LOGIN -->
+                <div class="login-box" id="tela-login">
+                    <h3>Login</h3>
+                    <form id="form-login">
+                        <div class="input-group">
+                            <input type="email" id="login-email" placeholder="usuario@gmail.com" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="password-field">
+                                <input type="password" id="senha" placeholder="Senha" required>
+                                <i class="fa-regular fa-eye toggle-password" id="toggleSenha"></i>
                             </div>
-                            <div class="card-item">
-                                <h4>Terça-feira</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">28/10</span>
+                        </div>
+
+                        <p id="erro-login" class="erro" style="display:none;">Usuário ou senha inválidos.</p>
+
+                        <a href="#" class="forgot center-forgot" id="btnEsqueci">Esqueci minha senha...</a>
+
+                        <button type="submit" class="btn" id="btnEntrar">
+                            <span id="btnText">Entrar</span>
+                            <i class="fas fa-spinner fa-spin" style="display:none; color: white;"></i>
+                        </button>
+                    </form>
+                    <p class="register-text">Não tem conta? <a href="#" id="btnCadastrar">Cadastre-se</a></p>
+                </div>
+
+                <!-- TELA CADASTRO (hidden por padrão) -->
+                <div class="login-box" id="tela-cadastro" style="display:none;">
+                    <h3>Cadastro</h3>
+                    <form id="form-cadastro">
+                        <div class="input-group">
+                            <input type="text" id="cadastro-nome" placeholder="Nome completo" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="cadastro-email" placeholder="Email" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="cadastro-senha" placeholder="Senha" required>
+                        </div>
+                        
+                        <!-- NOVOS CAMPOS ADICIONADOS -->
+                        <div class="input-group">
+                            <select id="cadastro-tipo" class="form-select" required>
+                                <option value="">Selecione seu tipo</option>
+                                <option value="aluno">Aluno</option>
+                                <option value="nutricionista">Nutricionista</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <select id="cadastro-restricao" class="form-select" required>
+                                <option value="">Tem restrição alimentar?</option>
+                                <option value="sim">Sim</option>
+                                <option value="nao">Não</option>
+                            </select>
+                        </div>
+                        <!-- FIM DOS NOVOS CAMPOS -->
+
+                        <button type="submit" class="btn">Cadastrar</button>
+                    </form>
+                    <p class="register-text">Já tem conta? <a href="#" id="voltarLogin1">Voltar ao login</a></p>
+                </div>
+
+                <!-- TELA REDEFINIR (hidden por padrão) -->
+                <div class="login-box" id="tela-redefinir" style="display:none;">
+                    <h3>Redefinir Senha</h3>
+                    <form id="form-redefinir">
+                        <div class="input-group">
+                            <input type="email" id="redefinir-email" placeholder="Digite seu e-mail" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="nova-senha" placeholder="Nova Senha" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="confirmar-senha" placeholder="Confirmar Senha" required>
+                        </div>
+
+                        <p id="erro-redefinir" class="erro" style="display:none;">As senhas não coincidem!</p>
+
+                        <button type="submit" class="btn">Redefinir Senha</button>
+                    </form>
+                    <p class="register-text"><a href="#" id="voltarLogin2">Voltar ao login</a></p>
+                </div>
+            </div>
+        </div> <!-- fim right-side -->
+
+    </div> <!-- fim container -->
+
+    <!-- PÁGINA INICIAL (hidden por padrão) -->
+    <div class="pagina-inicial" id="pagina-inicial" style="display:none;">
+        <header class="header-inicial">
+            <div class="container-header">
+                <img src="image/logo.png" alt="Logo Menu Inteligente" class="logo-header">
+                <nav class="nav-inicial">
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#intencao" class="nav-link">Nossa Intenção</a>
+                    <a href="#cardapio" class="nav-link">Cardápio</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                    <button class="btn-logout" id="btnLogout">Sair</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-inicial">
+            <section class="hero-inicial">
+                <div class="hero-content">
+                    <h1>Bem-vindo ao Menu Inteligente</h1>
+                    <p class="hero-subtitle">Revolucionando a experiência alimentar nas instituições de ensino</p>
+                    <div class="hero-buttons">
+                        <a href="#cardapio" class="btn-hero">Ver Cardápio</a>
+                        <a href="#sobre" class="btn-hero secondary">Conheça Mais</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sobre" class="section-inicial">
+                <div class="container-section">
+                    <h2>Sobre o Projeto</h2>
+                    <div class="sobre-content">
+                        <div class="sobre-text">
+                            <p>O <strong>Menu Inteligente</strong> é uma plataforma inovadora desenvolvida para modernizar e simplificar o processo de escolha e gestão de refeições em ambientes educacionais.</p>
+                            <p>Nossa solução conecta alunos, nutricionistas e equipe de cozinha em um único ecossistema digital, promovendo uma experiência alimentar mais eficiente, saudável e personalizada.</p>
+                        </div>
+                        <div class="sobre-image">
+                            <img src="image/foto.jpg" alt="Sobre o projeto">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="intencao" class="section-inicial bg-light">
+                <div class="container-section">
+                    <h2>Nossa Intenção</h2>
+                    <div class="intencao-grid">
+                        <div class="intencao-card">
+                            <i class="fas fa-utensils"></i>
+                            <h3>Otimizar Processos</h3>
+                            <p>Reduzir filas e tempo de espera através do agendamento antecipado de refeições</p>
+                        </div>
+                        <div class="intencao-card">
+                            <i class="fas fa-heart"></i>
+                            <h3>Promover Saúde</h3>
+                            <p>Incentivar escolhas alimentares mais saudáveis com informações nutricionais claras</p>
+                        </div>
+                        <div class="intencao-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Gestão Inteligente</h3>
+                            <p>Fornecer dados precisos para otimizar estoques e reduzir desperdícios</p>
+                        </div>
+                        <div class="intencao-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Experiência Personalizada</h3>
+                            <p>Oferecer recomendações baseadas nas preferências e necessidades de cada aluno</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cardapio" class="section-inicial">
+                <div class="container-section">
+                    <h2>Cardápio Semanal</h2>
+                    <div class="cardapio-intro">
+                        <p>Confira nosso cardápio completo da semana e faça suas escolhas alimentares de forma inteligente</p>
+                    </div>
+                    <div class="cardapio-actions">
+                        <button class="btn-cardapio" id="btnAbrirCardapio">
+                            <i class="fas fa-book-open"></i>
+                            Abrir Cardápio Completo
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Feedback" class="section-inicial bg-light">
+                <div class="container-section">
+                    <h2>Feedbacks</h2>
+                    <div class="feedback-content">
+                        <form class="feedback-form">
+                            <div class="input-group">
+                                <input type="text" placeholder="Seu nome" required>
                             </div>
-                            <div class="card-item">
-                                <h4>Quarta-feira</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">29/10</span>
+                            <div class="input-group">
+                                <input type="email" placeholder="Seu e-mail" required>
                             </div>
-                            <div class="card-item">
-                                <h4>Quinta-feira</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">30/10</span>
+                            <div class="input-group">
+                                <textarea placeholder="Seu feedback ou sugestão..." rows="5" required></textarea>
                             </div>
-                            <div class="card-item">
-                                <h4>Sexta-feira</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">31/10</span>
+                            <button type="submit" class="btn">Enviar Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+    <!-- TELA DO CARDÁPIO (hidden por padrão) -->
+    <div class="tela-cardapio" id="tela-cardapio" style="display:none;">
+        <header class="header-cardapio">
+            <div class="container-header">
+                <img src="image/logo.png" alt="Logo Menu Inteligente" class="logo-header">
+                <nav class="nav-cardapio">
+                    <button class="btn-voltar" id="btnVoltarInicial">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar para Início
+                    </button>
+                    <button class="btn-logout" id="btnLogoutCardapio">Sair</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-cardapio">
+            <div class="container-section">
+                <h1>Cardápio Semanal</h1>
+                <p class="cardapio-subtitle">Selecione os itens que você vai consumir em cada refeição</p>
+                
+                <div class="semana-cardapio">
+                    <!-- Segunda-feira -->
+                    <div class="dia-cardapio">
+                        <h3>Segunda-feira</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão integral com queijo</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Frutas da estação</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Suco de laranja natural</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Iogurte natural</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="card-item">
-                                <h4>Cardápio vegetariano</h4>
-                                <a href="#" class="visualizar-btn">Visualizar</a>
-                                <span class="data">Da semana</span>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Arroz integral</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Feijão carioca</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Frango grelhado</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Salada de alface e tomate</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Laranja de sobremesa</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Sanduíche natural</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Bolo de cenoura</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Chá de camomila</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terça-feira -->
+                    <div class="dia-cardapio">
+                        <h3>Terça-feira</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão francês com manteiga</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Ovo cozido</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Mamão papaia</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Café com leite</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Arroz branco</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Lentilha</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Carne assada</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Couve refogada</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Pudim de leite</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Biscoito integral</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Queijo coalho</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Suco de uva</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quarta-feira -->
+                    <div class="dia-cardapio">
+                        <h3>Quarta-feira</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão de queijo</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Banana</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Vitamina de abacate</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Bolo de fubá</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Arroz de brócolis</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Feijão preto</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Peixe frito</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Salada de repolho</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Gelatina</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão de queijo</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Bolo de chocolate</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Chá mate</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quinta-feira -->
+                    <div class="dia-cardapio">
+                        <h3>Quinta-feira</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão de forma com requeijão</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Melão</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Iogurte com granola</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Suco de acerola</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Arroz à grega</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Feijão tropeiro</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Linguiça assada</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Vinagrete</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Doce de leite</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Wrap de frango</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Cookie integral</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Suco de maracujá</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sexta-feira -->
+                    <div class="dia-cardapio">
+                        <h3>Sexta-feira</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão sírio</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Manga</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Cereal matinal</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Leite com chocolate</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Arroz carreteiro</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Feijão branco</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Carne de panela</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Salada de agrião</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Mousse de limão</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão de hambúrguer</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Bolo de laranja</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Chá de hortelã</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cardápio Vegetariano -->
+                    <div class="dia-cardapio vegetariano">
+                        <h3><i class="fas fa-leaf"></i> Cardápio Vegetariano</h3>
+                        <div class="refeicoes-dia">
+                            <div class="refeicao">
+                                <h4><i class="fas fa-coffee"></i> Café da Manhã</h4>
+                                <div class="itens-refeicao">
+                                    <!-- Pães com quantidade -->
+                                    <div class="item-refeicao com-quantidade">
+                                        <span class="nome-item">Pão integral com avocado</span>
+                                        <div class="controle-quantidade">
+                                            <button class="btn-quantidade btn-diminuir" onclick="alterarQuantidade(this, -1)">-</button>
+                                            <span class="quantidade" data-quantidade="0">0</span>
+                                            <button class="btn-quantidade btn-aumentar" onclick="alterarQuantidade(this, 1)">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Outros itens com seleção simples -->
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Frutas vermelhas</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Smoothie verde</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Granola caseira</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-utensils"></i> Almoço</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Quinoa com legumes</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Lentilha cozida</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Hambúrguer de grão-de-bico</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Salada de rúcula</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Pudim de chia</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refeicao">
+                                <h4><i class="fas fa-mug-hot"></i> Lanche da Tarde</h4>
+                                <div class="itens-refeicao">
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Hummus com palitos de legumes</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Cookie de aveia</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="item-refeicao com-selecao" onclick="selecionarItem(this)">
+                                        <span class="nome-item">Chá verde</span>
+                                        <div class="check-item">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- RESUMO DAS ESCOLHAS - ATUALIZADO -->
+                <div class="resumo-votacao">
+                    <h3>Resumo das Suas Escolhas</h3>
+                    <div id="resumo-votos" class="resumo-content">
+                        <p>Selecione os itens que você vai consumir para ver o resumo aqui.</p>
+                    </div>
+                    <button class="btn-enviar" onclick="enviarEscolhas()">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Minhas Escolhas
+                    </button>
+                </div>
             </div>
-            
-        </div>
-    </div>
-    
-    <div class="floating-chat-btn">
-        <i class="fas fa-comment-dots"></i>
+        </main>
     </div>
 
     <script src="script.js"></script>
